@@ -1,0 +1,41 @@
+{
+  "name": "RYX-KOKURYU OS Open Edition",
+  "version": "2.0.0-open.1",
+  "date": "2026-11-05",
+  "license": "MIT",
+  "source_base": "R1 v1.0.1",
+  "entrypoint": "skills/ryx-os/SKILL.md",
+  "skills": [
+    "ryx-os",
+    "ryx-racing",
+    "ryx-music",
+    "ryx-visual",
+    "ryx-publish",
+    "ryx-web",
+    "ryx-work",
+    "ryx-knowledge",
+    "ryx-ai"
+  ],
+  "external_connections_configured": false,
+  "nexus_sync": false,
+  "sha256": {
+    ".gitignore": "30f4c27e80db1b0f5b65e59cc89772fe7ddd2dce0c60bf66bf17f19950895391",
+    "CONTRIBUTING.md": "b95e16ee2888b67f3747065f8b8ad1fe3cb3323c9d0b52ac9f5250c431fb79fc",
+    "LICENSE": "cc1ed49d4e6a0e016e5e1630996f11fcd43ec0a95a69bf8e448fbd9db15e64f1",
+    "NOTICE.md": "d74c71a544cc3f021bfdba15296be9d2b803ad6357e1e5014fa0f4b17bb50685",
+    "README.md": "0fe18d7b09460aa07f6d5c351a0fd51e5ef8d2d86684ccd8bbc711eb6d75f7e1",
+    "RYX-KOKURYU-OS.md": "714110bd0f0801e2180981210e1e9394d22def9a3c2da521d715a609cf73a6d3",
+    "scripts/build.py": "bb7ea81fb08cae4ec255b869024ba6c3110deb53f40605e49baefafa2ed26826",
+    "skills/ryx-ai/SKILL.md": "992d872662cf1fad145ab3f8f6c8602416f012245642c38c21d0dd5b7f97b3ad",
+    "skills/ryx-knowledge/SKILL.md": "30896eca7739a708616fb0259449b1a4907339379111f0e2f3b630ffbcba423d",
+    "skills/ryx-music/SKILL.md": "b9034adca1018e41969f6418349790395ccc404a2ac850980530d3c0af2a7f8a",
+    "skills/ryx-os/references/practice-principles.md": "2b08abe89be2e3507b202c57879b433fc3733475f6167a51540d2b499a53c337",
+    "skills/ryx-os/SKILL.md": "9e9cce3baaec7fb9f93aff0aa16327823bd53def97a2032b2842a92822caa413",
+    "skills/ryx-publish/SKILL.md": "72750ae26c1f5a7edc46bc14637500c637d46df83defe50141e973ecfdbe7b14",
+    "skills/ryx-racing/SKILL.md": "c0d61397c4085cc10c3940b2e42b6a7f10835bef345a74ea116beff5f0d285ef",
+    "skills/ryx-visual/SKILL.md": "16e9ec919d5242ea8fe026ffae6a22f07a7a9122575e5879213a9401933568a5",
+    "skills/ryx-web/SKILL.md": "13c9dbf9103be2b08ee8a2228405071eae1aca7f9266be9c93c9f445173d1e36",
+    "skills/ryx-work/SKILL.md": "c3e991e9057921e9a8e7fdd8ab03adcd9e3ad38159835e2a679e3fedc0f3519f",
+    "VALIDATION.md": "5c386ef8fef645d8f18dd335a2d0be4709a8a46ad592056b9c2d0e8cf6464f81"
+  }
+}
