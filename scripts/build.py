@@ -7,8 +7,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "2.0.0-open.1"
-DATE = "2026-11-05"
+VERSION = "3.1.0-open.1"
+DATE = "2026-12-13"
 SKILLS = ["ryx-os", "ryx-racing", "ryx-music", "ryx-visual", "ryx-publish",
           "ryx-web", "ryx-work", "ryx-knowledge", "ryx-ai"]
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
@@ -41,10 +41,10 @@ def main() -> None:
              f"date: {DATE}\nlicense: MIT\n---\n\n"
              "# RYX-KOKURYU OS — Open Edition\n\n"
              "Pain in. Product out. 完成までが仕事。\n\n"
-             "## ■ 確認したいこと\n\n"
+             "## この公開版について\n\n"
              "本書は公開用の本体・8領域・実践原則をまとめた配布物です。"
-             "個人の内部記録を含む非公開版の全文複製ではありません。"
-             "公開配布版2.0.0-open.1はR1 v1.0.1を基に整理した版です。"
+             "個人設定や実際の案件記録は含みません。"
+             f"公開配布版 {VERSION} はR3.1の運用手順に対応しています。"
              "実行環境・外部認証・成果の保証を含みません。\n\n"
              "利用先の指示と権限を優先し、ryx-osから主領域を選んで適用してください。"
              "スキル原本から自動生成しています。末尾にMITライセンス全文を収録します。\n\n"
@@ -62,6 +62,8 @@ def main() -> None:
             _, metadata, body = text.split("---\n", 2)
             if f"name: {p.parent.name}\n" not in metadata:
                 raise ValueError(f"Name/path mismatch: {p}")
+            if p.parent.name == "ryx-os" and f'release: "open-source-{DATE}"' not in metadata:
+                raise ValueError(f"Release date mismatch: {p}")
             if f'version: "{VERSION}"' not in metadata or "description: " not in metadata:
                 raise ValueError(f"Metadata mismatch: {p}")
         else:
@@ -98,6 +100,7 @@ def main() -> None:
     (ROOT / "RYX-KOKURYU-OS.md").write_text(combined, encoding="utf-8", newline="\n")
     public = paths + [ROOT / n for n in ["README.md", "LICENSE", "NOTICE.md",
               "CONTRIBUTING.md", ".gitignore", "VALIDATION.md", "scripts/build.py",
+              "scripts/review_causes.py", "tests/test_review_causes.py",
               "RYX-KOKURYU-OS.md"]]
     for p in public:
         text = p.read_text(encoding="utf-8")
@@ -113,7 +116,7 @@ def main() -> None:
     payload = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                for p in sorted(public)}
     manifest = {"name": "RYX-KOKURYU OS Open Edition", "version": VERSION,
-                "date": DATE, "license": "MIT", "source_base": "R1 v1.0.1",
+                "date": DATE, "license": "MIT", "source_base": "R3.1",
                 "entrypoint": "skills/ryx-os/SKILL.md", "skills": SKILLS,
                 "external_connections_configured": False, "nexus_sync": False,
                 "sha256": payload}

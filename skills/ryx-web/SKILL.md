@@ -2,7 +2,7 @@
 name: ryx-web
 description: Webサイトの原本と既存導線を保全して制作・改修・検証し、反映可能なファイルへ仕上げる。静的サイトとCMS、参照アセット、公開境界を確認する。記事文案だけはPUBLISHへ渡す。
 metadata:
-  version: "2.0.0-open.1"
+  version: "3.1.0-open.1"
 ---
 
 # RYX WEB

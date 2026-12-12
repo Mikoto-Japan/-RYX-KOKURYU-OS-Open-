@@ -2,7 +2,7 @@
 name: ryx-work
 description: RYXの業務文書、教育記録、議事録、メール・予定の読み取り監視、仕事の優先順位と次の行動を整理する。担当・期限・事実を正確に扱い、文書作成や通知案を実施・送信済みと混同しない。活動全体の週次レビューはKNOWLEDGEへ渡す。
 metadata:
-  version: "2.0.0-open.1"
+  version: "3.1.0-open.1"
 ---
 
 # RYX WORK
