@@ -7,8 +7,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "3.1.0-open.1"
-DATE = "2026-12-13"
+VERSION = "3.2.0-open.1"
+DATE = "2026-12-26"
 SKILLS = ["ryx-os", "ryx-racing", "ryx-music", "ryx-visual", "ryx-publish",
           "ryx-web", "ryx-work", "ryx-knowledge", "ryx-ai"]
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
@@ -32,19 +32,21 @@ def check_public(path: Path, text: str) -> None:
 
 def main() -> None:
     paths = [ROOT / "skills" / name / "SKILL.md" for name in SKILLS]
-    paths += sorted((ROOT / "skills/ryx-os/references").glob("*.md"))
+    paths += sorted((ROOT / "skills").glob("*/references/*.md"))
     if set(paths) != set((ROOT / "skills").rglob("*.md")):
         raise ValueError("Missing or unregistered skill/reference")
     anchors = {p.resolve(): ("skill-" + p.parent.name if p.name == "SKILL.md"
                             else "reference-" + p.stem) for p in paths}
+    if len(set(anchors.values())) != len(paths):
+        raise ValueError("Duplicate reference or skill anchor")
     parts = [f"---\ntitle: RYX-KOKURYU OS Open Edition\nversion: {VERSION}\n"
              f"date: {DATE}\nlicense: MIT\n---\n\n"
              "# RYX-KOKURYU OS — Open Edition\n\n"
              "Pain in. Product out. 完成までが仕事。\n\n"
              "## この公開版について\n\n"
-             "本書は公開用の本体・8領域・実践原則をまとめた配布物です。"
+             "本書は公開用の本体・8領域・実践原則・WORLD TO SONG 2.0をまとめた配布物です。"
              "個人設定や実際の案件記録は含みません。"
-             f"公開配布版 {VERSION} はR3.1の運用手順に対応しています。"
+             f"公開配布版 {VERSION} はR3.2の運用手順に対応しています。"
              "実行環境・外部認証・成果の保証を含みません。\n\n"
              "利用先の指示と権限を優先し、ryx-osから主領域を選んで適用してください。"
              "スキル原本から自動生成しています。末尾にMITライセンス全文を収録します。\n\n"
@@ -97,10 +99,14 @@ def main() -> None:
     for target in re.findall(r"\]\(#([^)]+)\)", combined):
         if target not in ids:
             raise ValueError(f"Broken anchor: {target}")
+    for file in ("README.md", "NOTICE.md", "VALIDATION.md"):
+        doc = (ROOT / file).read_text(encoding="utf-8")
+        if VERSION not in doc or "R3.2" not in doc:
+            raise ValueError(f"Release marker missing: {file}")
     (ROOT / "RYX-KOKURYU-OS.md").write_text(combined, encoding="utf-8", newline="\n")
     public = paths + [ROOT / n for n in ["README.md", "LICENSE", "NOTICE.md",
               "CONTRIBUTING.md", ".gitignore", "VALIDATION.md", "scripts/build.py",
-              "scripts/review_causes.py", "tests/test_review_causes.py",
+              "scripts/review_causes.py", "tests/test_review_causes.py", "tests/test_distribution.py",
               "RYX-KOKURYU-OS.md"]]
     for p in public:
         text = p.read_text(encoding="utf-8")
@@ -116,7 +122,7 @@ def main() -> None:
     payload = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                for p in sorted(public)}
     manifest = {"name": "RYX-KOKURYU OS Open Edition", "version": VERSION,
-                "date": DATE, "license": "MIT", "source_base": "R3.1",
+                "date": DATE, "license": "MIT", "source_base": "R3.2",
                 "entrypoint": "skills/ryx-os/SKILL.md", "skills": SKILLS,
                 "external_connections_configured": False, "nexus_sync": False,
                 "sha256": payload}
