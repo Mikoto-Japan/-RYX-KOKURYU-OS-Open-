@@ -2,7 +2,7 @@
 name: ryx-publish
 description: 完成作品や確認済み情報からRYXのYouTube・SNS・ブログ向けタイトル、紹介文、投稿文、導線、公開計画を作る。素材完成と実投稿を分ける。楽曲・画像・サイトコード本体が主目的なら対応領域へ渡す。
 metadata:
-  version: "3.2.0-open.1"
+  version: "3.2.0-open.2"
 ---
 
 # RYX PUBLISH

@@ -7,8 +7,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "3.2.0-open.1"
-DATE = "2026-12-26"
+VERSION = "3.2.0-open.2"
+DATE = "2026-12-30"
 SKILLS = ["ryx-os", "ryx-racing", "ryx-music", "ryx-visual", "ryx-publish",
           "ryx-web", "ryx-work", "ryx-knowledge", "ryx-ai"]
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
@@ -44,7 +44,7 @@ def main() -> None:
              "# RYX-KOKURYU OS — Open Edition\n\n"
              "Pain in. Product out. 完成までが仕事。\n\n"
              "## この公開版について\n\n"
-             "本書は公開用の本体・8領域・実践原則・WORLD TO SONG 2.0をまとめた配布物です。"
+             "本書は公開用の本体・8領域・実践原則・RYX MUSIC 3.5・WORLD TO SONG 2.0をまとめた配布物です。"
              "個人設定や実際の案件記録は含みません。"
              f"公開配布版 {VERSION} はR3.2の運用手順に対応しています。"
              "実行環境・外部認証・成果の保証を含みません。\n\n"
@@ -106,6 +106,7 @@ def main() -> None:
     (ROOT / "RYX-KOKURYU-OS.md").write_text(combined, encoding="utf-8", newline="\n")
     public = paths + [ROOT / n for n in ["README.md", "LICENSE", "NOTICE.md",
               "CONTRIBUTING.md", ".gitignore", "VALIDATION.md", "scripts/build.py",
+              "scripts/listening_map.py", "scripts/probe_audio.py", "tests/test_listening.py",
               "scripts/review_causes.py", "tests/test_review_causes.py", "tests/test_distribution.py",
               "RYX-KOKURYU-OS.md"]]
     for p in public:

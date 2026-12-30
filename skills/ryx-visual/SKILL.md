@@ -2,7 +2,7 @@
 name: ryx-visual
 description: RYXのロゴ、黒龍エンブレム、ジャケット、タイトル画像、LINEスタンプを参照と用途に合わせ制作・修正する。キャラと文言の一貫性、構図、透過、欠け、納品ファイルを検品する。音源制作や公開登録は含まない。
 metadata:
-  version: "3.2.0-open.1"
+  version: "3.2.0-open.2"
 ---
 
 # RYX VISUAL

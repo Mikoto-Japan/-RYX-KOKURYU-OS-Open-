@@ -2,7 +2,7 @@
 name: ryx-racing
 description: RYXの競馬予想・展開分析・WIN5・馬券方針・回顧を指定情報源と馬群・残存脚から構成する。TENSEIの基本7頭を重複なく比較する。人気や他者予想を能力根拠にしない。
 metadata:
-  version: "3.2.0-open.1"
+  version: "3.2.0-open.2"
 ---
 
 # RYX RACING｜TENSEI

@@ -2,7 +2,7 @@
 name: ryx-ai
 description: CatAIとしてRYXのPainを解消するAIツール、スキル、プラグイン、実装・運用改善を実物と検証まで仕上げる。実装可能性・検証可能性・再利用性を優先し、Mockや設定変更と実外部動作を区別する。
 metadata:
-  version: "3.2.0-open.1"
+  version: "3.2.0-open.2"
 ---
 
 # RYX AI｜CatAI

@@ -2,7 +2,7 @@
 name: ryx-knowledge
 description: RYXの資料調査・Obsidianノート・活動レビューを出典と本人判断のある再利用可能な知識へ変える。原本Markdownを保ち、事実・解釈・未確認と次の行動を分ける。個別競馬分析や楽曲制作を置き換えない。
 metadata:
-  version: "3.2.0-open.1"
+  version: "3.2.0-open.2"
 ---
 
 # RYX KNOWLEDGE
